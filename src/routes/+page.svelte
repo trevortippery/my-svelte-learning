@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Timer from './Timer.svelte';
+
 	interface Task {
 		id: number;
 		task: string;
@@ -32,7 +34,7 @@
 <div class="grid grid-cols-2">
 	<div class="flex flex-col">
 		<h2 class="mb-2 text-xl font-bold">Tasks</h2>
-		<ul class="pl-5">
+		<ul class="mb-4 pl-5">
 			{#each tasks as task (task.id)}
 				<li>
 					<label>
@@ -56,9 +58,21 @@
 		<ul class="pl-5">
 			{#each currentTasks as currentTask (currentTask.id)}
 				<li>
-					<span>{currentTask.task}</span>
+					<div class="flex gap-8">
+						<span>{currentTask.task}</span>
+						<Timer />
+					</div>
 				</li>
 			{/each}
 		</ul>
 	</div>
 </div>
+
+<style>
+	button {
+		border: 1px solid black;
+		border-radius: 10px;
+		width: 125px;
+		height: 40px;
+	}
+</style>
